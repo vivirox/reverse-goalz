@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { useNavigate } from 'react-router-dom';
 import MatrixRain from '@/components/MatrixRain';
+import { cn } from "@/lib/utils";
 
 const Index = () => {
   const navigate = useNavigate();
