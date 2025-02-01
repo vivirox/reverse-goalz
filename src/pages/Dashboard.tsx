@@ -10,7 +10,9 @@ interface Goal {
   id: string;
   title: string;
   status: string;
-  analysis?: string;
+  description?: string | null;
+  target_date?: string | null;
+  user_id: string;
 }
 
 const Dashboard = () => {
