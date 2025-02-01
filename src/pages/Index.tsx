@@ -6,12 +6,17 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { cn } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 const Index = () => {
   const navigate = useNavigate();
   const [visible, setVisible] = useState(false);
   const { toast } = useToast();
   const [loading, setLoading] = useState(true);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [isSignUp, setIsSignUp] = useState(false);
 
   useEffect(() => {
     const timer = setTimeout(() => setVisible(true), 1000);
@@ -37,21 +42,40 @@ const Index = () => {
     }
   };
 
-  const handleLogin = async () => {
+  const handleAuth = async (e: React.FormEvent) => {
+    e.preventDefault();
     try {
-      const { data, error } = await supabase.auth.signInWithOAuth({
-        provider: 'github',
-        options: {
-          redirectTo: `${window.location.origin}/auth/callback`
-        }
-      });
-      
-      if (error) throw error;
-    } catch (error) {
-      console.error('Error:', error);
+      let result;
+      if (isSignUp) {
+        result = await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            emailRedirectTo: `${window.location.origin}/auth/callback`
+          }
+        });
+      } else {
+        result = await supabase.auth.signInWithPassword({
+          email,
+          password
+        });
+      }
+
+      if (result.error) throw result.error;
+
+      if (isSignUp) {
+        toast({
+          title: "Success",
+          description: "Please check your email to verify your account",
+        });
+      } else if (result.data.session) {
+        navigate('/dashboard');
+      }
+    } catch (error: any) {
+      console.error('Auth error:', error);
       toast({
         title: "Error",
-        description: "Failed to initialize login",
+        description: error.message,
         variant: "destructive",
       });
     }
@@ -81,42 +105,51 @@ const Index = () => {
         
         <Card className="w-full max-w-md mx-auto bg-background/50 backdrop-blur-sm neon-border">
           <CardHeader>
-            <CardTitle className="font-mono">Initialize System</CardTitle>
-            <CardDescription>Enter your goals or authenticate to begin</CardDescription>
+            <CardTitle className="font-mono">{isSignUp ? 'Create Account' : 'Login'}</CardTitle>
+            <CardDescription>Enter your credentials to {isSignUp ? 'sign up' : 'login'}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <Terminal 
-              className="mb-4"
-              prompt=">"
-              placeholder="Enter your long-term goal..."
-              onSubmit={(value) => {
-                toast({
-                  title: "Authentication Required",
-                  description: "Please login to save and track your goals",
-                });
-              }}
-            />
-            
-            <div className="flex flex-col gap-4">
-              <Button
-                onClick={handleLogin}
-                variant="outline"
-                className="w-full neon-border hover:bg-primary/20"
-              >
-                Login with GitHub
+            <form onSubmit={handleAuth} className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="email">Email</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email"
+                  required
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="password">Password</Label>
+                <Input
+                  id="password"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your password"
+                  required
+                />
+              </div>
+              <Button type="submit" className="w-full">
+                {isSignUp ? 'Sign Up' : 'Login'}
               </Button>
+            </form>
+            
+            <div className="text-center">
               <Button
-                onClick={() => navigate('/signup')}
-                className="w-full bg-primary hover:bg-primary/90"
+                variant="link"
+                onClick={() => setIsSignUp(!isSignUp)}
+                className="text-primary"
               >
-                Create Account
+                {isSignUp ? 'Already have an account? Login' : 'Need an account? Sign Up'}
               </Button>
             </div>
           </CardContent>
         </Card>
       </div>
 
-      {/* Matrix rain effect in the background */}
       <div className="fixed inset-0 pointer-events-none opacity-20">
         <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-transparent z-20" />
       </div>

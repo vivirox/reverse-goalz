@@ -1,32 +1,30 @@
-import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
 import { Terminal } from "@/components/Terminal";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { useNavigate } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 interface Goal {
   id: string;
   title: string;
-  description: string | null;
   status: string;
-  target_date: string | null;
+  analysis?: string;
 }
 
 const Dashboard = () => {
-  const navigate = useNavigate();
-  const { toast } = useToast();
   const [goals, setGoals] = useState<Goal[]>([]);
+  const { toast } = useToast();
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    checkAuth();
+    checkUser();
     fetchGoals();
   }, []);
 
-  const checkAuth = async () => {
+  const checkUser = async () => {
     try {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) {
@@ -39,6 +37,8 @@ const Dashboard = () => {
         description: "Failed to check authentication status",
         variant: "destructive",
       });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -55,15 +55,13 @@ const Dashboard = () => {
 
       if (error) throw error;
       setGoals(data || []);
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error fetching goals:', error);
       toast({
         title: "Error",
         description: "Failed to fetch goals",
         variant: "destructive",
       });
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -79,13 +77,21 @@ const Dashboard = () => {
         return;
       }
 
+      // First, analyze the goal using our AI endpoint
+      const aiResponse = await supabase.functions.invoke('analyze-goal', {
+        body: { goal: value }
+      });
+
+      if (aiResponse.error) throw aiResponse.error;
+
       const { data, error } = await supabase
         .from('goals')
         .insert([
-          { 
-            title: value, 
+          {
+            title: value,
             status: 'pending',
-            user_id: session.user.id 
+            user_id: session.user.id,
+            description: aiResponse.data.analysis
           }
         ])
         .select()
@@ -98,11 +104,11 @@ const Dashboard = () => {
         title: "Success",
         description: "Goal added successfully",
       });
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error adding goal:', error);
       toast({
         title: "Error",
-        description: "Failed to add goal",
+        description: error.message,
         variant: "destructive",
       });
     }
@@ -113,7 +119,7 @@ const Dashboard = () => {
       const { error } = await supabase.auth.signOut();
       if (error) throw error;
       navigate('/');
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error logging out:', error);
       toast({
         title: "Error",
@@ -135,49 +141,33 @@ const Dashboard = () => {
     <div className="min-h-screen p-4 md:p-8 bg-background">
       <div className="max-w-4xl mx-auto space-y-8">
         <div className="flex justify-between items-center">
-          <h1 className="text-2xl md:text-4xl font-bold text-glow font-mono">MISSION CONTROL</h1>
-          <Button onClick={handleLogout} variant="outline" className="neon-border">
-            Logout
-          </Button>
+          <h1 className="text-3xl font-bold text-primary">Dashboard</h1>
+          <Button onClick={handleLogout} variant="outline">Logout</Button>
         </div>
 
-        <Card className="bg-background/50 backdrop-blur-sm neon-border">
-          <CardHeader>
-            <CardTitle className="font-mono">New Objective</CardTitle>
-            <CardDescription>Enter your next goal to begin the reverse engineering process</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Terminal 
-              prompt=">"
-              placeholder="Enter a new goal..."
-              onSubmit={handleAddGoal}
-            />
-          </CardContent>
-        </Card>
+        <Terminal
+          className="w-full"
+          prompt="goal>"
+          placeholder="Enter your goal..."
+          onSubmit={handleAddGoal}
+        />
 
         <div className="space-y-4">
-          <h2 className="text-xl font-mono text-glow">Active Missions</h2>
-          {goals.length === 0 ? (
-            <Card className="bg-background/50 backdrop-blur-sm">
-              <CardContent className="p-8 text-center text-muted-foreground">
-                No goals yet. Start by adding your first objective above.
-              </CardContent>
-            </Card>
-          ) : (
-            goals.map((goal) => (
-              <Card key={goal.id} className="bg-background/50 backdrop-blur-sm hover:neon-border transition-all">
-                <CardHeader>
-                  <CardTitle className="font-mono text-lg">{goal.title}</CardTitle>
-                  {goal.description && (
-                    <CardDescription>{goal.description}</CardDescription>
-                  )}
-                </CardHeader>
+          {goals.map((goal) => (
+            <Card key={goal.id} className="bg-background/50 backdrop-blur-sm">
+              <CardHeader>
+                <CardTitle>{goal.title}</CardTitle>
+                <CardDescription>Status: {goal.status}</CardDescription>
+              </CardHeader>
+              {goal.description && (
                 <CardContent>
-                  <Progress value={goal.status === 'completed' ? 100 : 33} className="h-2" />
+                  <div className="whitespace-pre-wrap text-sm text-muted-foreground">
+                    {goal.description}
+                  </div>
                 </CardContent>
-              </Card>
-            ))
-          )}
+              )}
+            </Card>
+          ))}
         </div>
       </div>
     </div>
