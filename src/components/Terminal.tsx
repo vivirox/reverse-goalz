@@ -8,7 +8,7 @@ interface TerminalProps {
   placeholder?: string;
 }
 
-const Terminal = ({ className, prompt = ">", onSubmit, placeholder }: TerminalProps) => {
+export const Terminal = ({ className, prompt = ">", onSubmit, placeholder }: TerminalProps) => {
   const [input, setInput] = useState("");
   const [cursorVisible, setCursorVisible] = useState(true);
 
@@ -50,5 +50,3 @@ const Terminal = ({ className, prompt = ">", onSubmit, placeholder }: TerminalPr
     </div>
   );
 };
-
-export default Terminal;

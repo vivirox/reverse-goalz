@@ -44,9 +44,13 @@ const Dashboard = () => {
 
   const fetchGoals = async () => {
     try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) return;
+
       const { data, error } = await supabase
         .from('goals')
         .select('*')
+        .eq('user_id', session.user.id)
         .order('created_at', { ascending: false });
 
       if (error) throw error;
@@ -65,10 +69,24 @@ const Dashboard = () => {
 
   const handleAddGoal = async (value: string) => {
     try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        toast({
+          title: "Error",
+          description: "You must be logged in to add goals",
+          variant: "destructive",
+        });
+        return;
+      }
+
       const { data, error } = await supabase
         .from('goals')
         .insert([
-          { title: value, status: 'pending' }
+          { 
+            title: value, 
+            status: 'pending',
+            user_id: session.user.id 
+          }
         ])
         .select()
         .single();
