@@ -5,6 +5,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import ReactMarkdown from 'react-markdown';
 
 interface Goal {
   id: string;
@@ -20,11 +21,29 @@ const Dashboard = () => {
   const { toast } = useToast();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
+  const [analyzing, setAnalyzing] = useState(false);
+  const [hackerMessages] = useState([
+    "Hacking the mainframe...",
+    "Bypassing neural networks...",
+    "Decoding quantum algorithms...",
+    "Infiltrating the matrix...",
+    "Running cyber protocols...",
+  ]);
+  const [currentMessage, setCurrentMessage] = useState(0);
 
   useEffect(() => {
     checkUser();
     fetchGoals();
   }, []);
+
+  useEffect(() => {
+    if (analyzing) {
+      const interval = setInterval(() => {
+        setCurrentMessage((prev) => (prev + 1) % hackerMessages.length);
+      }, 800);
+      return () => clearInterval(interval);
+    }
+  }, [analyzing, hackerMessages]);
 
   const checkUser = async () => {
     try {
@@ -79,6 +98,8 @@ const Dashboard = () => {
         return;
       }
 
+      setAnalyzing(true);
+
       // First, analyze the goal using our AI endpoint
       const aiResponse = await supabase.functions.invoke('analyze-goal', {
         body: { goal: value }
@@ -113,6 +134,8 @@ const Dashboard = () => {
         description: error.message,
         variant: "destructive",
       });
+    } finally {
+      setAnalyzing(false);
     }
   };
 
@@ -154,6 +177,17 @@ const Dashboard = () => {
           onSubmit={handleAddGoal}
         />
 
+        {analyzing && (
+          <div className="text-center space-y-2">
+            <div className="animate-pulse font-mono text-primary">
+              {hackerMessages[currentMessage]}
+            </div>
+            <div className="text-sm text-muted-foreground">
+              Analyzing your goal...
+            </div>
+          </div>
+        )}
+
         <div className="space-y-4">
           {goals.map((goal) => (
             <Card key={goal.id} className="bg-background/50 backdrop-blur-sm">
@@ -163,8 +197,8 @@ const Dashboard = () => {
               </CardHeader>
               {goal.description && (
                 <CardContent>
-                  <div className="whitespace-pre-wrap text-sm text-muted-foreground">
-                    {goal.description}
+                  <div className="prose prose-invert max-w-none">
+                    <ReactMarkdown>{goal.description}</ReactMarkdown>
                   </div>
                 </CardContent>
               )}
