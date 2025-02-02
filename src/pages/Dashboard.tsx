@@ -3,9 +3,9 @@ import { Terminal } from "@/components/Terminal";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useNavigate } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import ReactMarkdown from 'react-markdown';
+import DashboardHeader from "@/components/dashboard/DashboardHeader";
+import GoalAnalyzer from "@/components/dashboard/GoalAnalyzer";
+import GoalList from "@/components/dashboard/GoalList";
 
 interface Goal {
   id: string;
@@ -100,7 +100,6 @@ const Dashboard = () => {
 
       setAnalyzing(true);
 
-      // First, analyze the goal using our AI endpoint
       const aiResponse = await supabase.functions.invoke('analyze-goal', {
         body: { goal: value }
       });
@@ -165,10 +164,7 @@ const Dashboard = () => {
   return (
     <div className="min-h-screen p-4 md:p-8 bg-background">
       <div className="max-w-4xl mx-auto space-y-8">
-        <div className="flex justify-between items-center">
-          <h1 className="text-3xl font-bold text-primary text-glow">Dashboard</h1>
-          <Button onClick={handleLogout} variant="outline" className="neon-border">Logout</Button>
-        </div>
+        <DashboardHeader onLogout={handleLogout} />
 
         <Terminal
           className="w-full"
@@ -177,34 +173,12 @@ const Dashboard = () => {
           onSubmit={handleAddGoal}
         />
 
-        {analyzing && (
-          <div className="text-center space-y-2">
-            <div className="animate-pulse font-mono text-primary text-glow">
-              {hackerMessages[currentMessage]}
-            </div>
-            <div className="text-sm text-muted-foreground">
-              Analyzing your goal...
-            </div>
-          </div>
-        )}
+        <GoalAnalyzer 
+          analyzing={analyzing}
+          currentMessage={hackerMessages[currentMessage]}
+        />
 
-        <div className="space-y-4">
-          {goals.map((goal) => (
-            <Card key={goal.id} className="bg-background/50 backdrop-blur-sm neon-border transition-all duration-300 hover:scale-[1.02]">
-              <CardHeader>
-                <CardTitle className="text-xl text-primary">{goal.title}</CardTitle>
-                <CardDescription className="text-muted-foreground">Status: {goal.status}</CardDescription>
-              </CardHeader>
-              {goal.description && (
-                <CardContent>
-                  <div className="prose prose-invert max-w-none prose-p:text-muted-foreground prose-headings:text-primary prose-strong:text-foreground">
-                    <ReactMarkdown>{goal.description}</ReactMarkdown>
-                  </div>
-                </CardContent>
-              )}
-            </Card>
-          ))}
-        </div>
+        <GoalList goals={goals} />
       </div>
     </div>
   );
