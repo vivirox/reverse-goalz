@@ -166,8 +166,8 @@ const Dashboard = () => {
     <div className="min-h-screen p-4 md:p-8 bg-background">
       <div className="max-w-4xl mx-auto space-y-8">
         <div className="flex justify-between items-center">
-          <h1 className="text-3xl font-bold text-primary">Dashboard</h1>
-          <Button onClick={handleLogout} variant="outline">Logout</Button>
+          <h1 className="text-3xl font-bold text-primary text-glow">Dashboard</h1>
+          <Button onClick={handleLogout} variant="outline" className="neon-border">Logout</Button>
         </div>
 
         <Terminal
@@ -179,7 +179,7 @@ const Dashboard = () => {
 
         {analyzing && (
           <div className="text-center space-y-2">
-            <div className="animate-pulse font-mono text-primary">
+            <div className="animate-pulse font-mono text-primary text-glow">
               {hackerMessages[currentMessage]}
             </div>
             <div className="text-sm text-muted-foreground">
@@ -190,14 +190,14 @@ const Dashboard = () => {
 
         <div className="space-y-4">
           {goals.map((goal) => (
-            <Card key={goal.id} className="bg-background/50 backdrop-blur-sm">
+            <Card key={goal.id} className="bg-background/50 backdrop-blur-sm neon-border transition-all duration-300 hover:scale-[1.02]">
               <CardHeader>
-                <CardTitle>{goal.title}</CardTitle>
-                <CardDescription>Status: {goal.status}</CardDescription>
+                <CardTitle className="text-xl text-primary">{goal.title}</CardTitle>
+                <CardDescription className="text-muted-foreground">Status: {goal.status}</CardDescription>
               </CardHeader>
               {goal.description && (
                 <CardContent>
-                  <div className="prose prose-invert max-w-none">
+                  <div className="prose prose-invert max-w-none prose-p:text-muted-foreground prose-headings:text-primary prose-strong:text-foreground">
                     <ReactMarkdown>{goal.description}</ReactMarkdown>
                   </div>
                 </CardContent>
