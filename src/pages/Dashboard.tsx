@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import GoalAnalyzer from "@/components/dashboard/GoalAnalyzer";
 import GoalList from "@/components/dashboard/GoalList";
+import GoalStats from "@/components/dashboard/GoalStats";
 
 interface Goal {
   id: string;
@@ -166,17 +167,21 @@ const Dashboard = () => {
       <div className="max-w-4xl mx-auto space-y-8">
         <DashboardHeader onLogout={handleLogout} />
 
-        <Terminal
-          className="w-full"
-          prompt="goal>"
-          placeholder="Enter your goal..."
-          onSubmit={handleAddGoal}
-        />
+        <div className="grid gap-8 md:grid-cols-2">
+          <Terminal
+            className="w-full md:col-span-2"
+            prompt="goal>"
+            placeholder="Enter your goal..."
+            onSubmit={handleAddGoal}
+          />
 
-        <GoalAnalyzer 
-          analyzing={analyzing}
-          currentMessage={hackerMessages[currentMessage]}
-        />
+          <GoalStats goals={goals} />
+
+          <GoalAnalyzer 
+            analyzing={analyzing}
+            currentMessage={hackerMessages[currentMessage]}
+          />
+        </div>
 
         <GoalList goals={goals} />
       </div>
