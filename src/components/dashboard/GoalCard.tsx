@@ -2,6 +2,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Progress } from "@/components/ui/progress";
 import ReactMarkdown from 'react-markdown';
 import AchievementBadge from "./AchievementBadge";
+import ShareGoal from "./ShareGoal";
 
 interface Goal {
   id: string;
@@ -53,10 +54,13 @@ const GoalCard = ({ goal }: GoalCardProps) => {
               Status: {goal.status}
             </CardDescription>
           </div>
-          <div className="flex gap-2">
-            {achievements.map((achievement, index) => (
-              <AchievementBadge key={index} label={achievement} />
-            ))}
+          <div className="flex items-start gap-2">
+            <ShareGoal goal={goal} />
+            <div className="flex gap-2">
+              {achievements.map((achievement, index) => (
+                <AchievementBadge key={index} label={achievement} />
+              ))}
+            </div>
           </div>
         </div>
       </CardHeader>

@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import MatrixRain from "./components/MatrixRain";
 import Index from "./pages/Index";
 import Dashboard from "./pages/Dashboard";
+import SharedGoal from "./pages/SharedGoal";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -21,6 +22,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/goal/:id" element={<SharedGoal />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </TooltipProvider>
