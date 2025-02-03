@@ -14,6 +14,11 @@ const SharedGoal = () => {
 
   useEffect(() => {
     const fetchGoal = async () => {
+      if (!id) {
+        setLoading(false);
+        return;
+      }
+
       try {
         const { data, error } = await supabase
           .from('goals')
@@ -45,9 +50,7 @@ const SharedGoal = () => {
       }
     };
 
-    if (id) {
-      fetchGoal();
-    }
+    fetchGoal();
   }, [id, toast]);
 
   if (loading) {

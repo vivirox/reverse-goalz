@@ -5,7 +5,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Share2, Link, QrCode, Twitter, Linkedin } from "lucide-react";
+import { Share2, Link, Twitter, Linkedin } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 interface ShareGoalProps {
@@ -40,14 +40,13 @@ const ShareGoal = ({ goal }: ShareGoalProps) => {
 
   const handleShare = async (platform: string) => {
     const shareText = `Check out my goal: ${goal.title}`;
-    let shareUrl;
 
     switch (platform) {
       case 'twitter':
-        shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(window.location.href)}`;
+        window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`, '_blank');
         break;
       case 'linkedin':
-        shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`;
+        window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`, '_blank');
         break;
       default:
         if (navigator.share) {
@@ -55,7 +54,7 @@ const ShareGoal = ({ goal }: ShareGoalProps) => {
             await navigator.share({
               title: goal.title,
               text: shareText,
-              url: window.location.href,
+              url: shareUrl,
             });
             return;
           } catch (error) {
@@ -65,8 +64,6 @@ const ShareGoal = ({ goal }: ShareGoalProps) => {
         handleCopyLink();
         return;
     }
-
-    window.open(shareUrl, '_blank');
   };
 
   return (
