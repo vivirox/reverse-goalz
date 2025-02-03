@@ -28,15 +28,25 @@ const GoalList = ({ goals }: GoalListProps) => {
   const handleCreateGoal = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
+      const { data: { session } } = await supabase.auth.getSession();
+      
+      if (!session) {
+        toast({
+          title: "Error",
+          description: "You must be logged in to create goals",
+          variant: "destructive",
+        });
+        return;
+      }
+
       const { data, error } = await supabase
         .from('goals')
-        .insert([
-          {
-            title,
-            description,
-            status: 'pending'
-          }
-        ])
+        .insert({
+          title,
+          description,
+          status: 'pending',
+          user_id: session.user.id
+        })
         .select()
         .single();
 
