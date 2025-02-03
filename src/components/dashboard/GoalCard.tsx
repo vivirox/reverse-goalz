@@ -3,12 +3,15 @@ import { Progress } from "@/components/ui/progress";
 import ReactMarkdown from 'react-markdown';
 import AchievementBadge from "./AchievementBadge";
 import ShareGoal from "./ShareGoal";
+import { Button } from "@/components/ui/button";
+import { Share2 } from "lucide-react";
 
 interface Goal {
   id: string;
   title: string;
   status: string;
   description?: string | null;
+  target_date?: string | null;
 }
 
 interface GoalCardProps {
@@ -16,7 +19,6 @@ interface GoalCardProps {
 }
 
 const GoalCard = ({ goal }: GoalCardProps) => {
-  // Calculate progress based on status
   const getProgress = (status: string) => {
     switch (status.toLowerCase()) {
       case 'completed':
@@ -30,7 +32,6 @@ const GoalCard = ({ goal }: GoalCardProps) => {
     }
   };
 
-  // Determine achievements based on progress
   const getAchievements = (status: string) => {
     const achievements = [];
     if (status.toLowerCase() === 'completed') {
@@ -43,6 +44,7 @@ const GoalCard = ({ goal }: GoalCardProps) => {
 
   const progress = getProgress(goal.status);
   const achievements = getAchievements(goal.status);
+  const targetDate = goal.target_date ? new Date(goal.target_date).toLocaleDateString() : null;
 
   return (
     <Card className="bg-background/50 backdrop-blur-sm neon-border transition-all duration-300 hover:scale-[1.02]">
@@ -52,6 +54,7 @@ const GoalCard = ({ goal }: GoalCardProps) => {
             <CardTitle className="text-xl text-primary">{goal.title}</CardTitle>
             <CardDescription className="text-muted-foreground mt-1">
               Status: {goal.status}
+              {targetDate && ` | Target: ${targetDate}`}
             </CardDescription>
           </div>
           <div className="flex items-start gap-2">

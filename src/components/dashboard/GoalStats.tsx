@@ -8,15 +8,20 @@ interface GoalStatsProps {
 }
 
 const GoalStats = ({ goals }: GoalStatsProps) => {
-  // Calculate statistics
+  // Calculate statistics with proper status mapping
   const statusCounts = goals.reduce((acc, goal) => {
-    const status = goal.status.toLowerCase();
+    let status = goal.status.toLowerCase();
+    // Map the status to a standardized format
+    if (status === 'in_progress') status = 'In progress';
+    else if (status === 'completed') status = 'Completed';
+    else status = 'Pending';
+    
     acc[status] = (acc[status] || 0) + 1;
     return acc;
   }, {} as Record<string, number>);
 
   const data = Object.entries(statusCounts).map(([name, value]) => ({
-    name: name.charAt(0).toUpperCase() + name.slice(1).replace('_', ' '),
+    name,
     value
   }));
 
