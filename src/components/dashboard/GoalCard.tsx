@@ -3,16 +3,7 @@ import { Progress } from "@/components/ui/progress";
 import ReactMarkdown from 'react-markdown';
 import AchievementBadge from "./AchievementBadge";
 import ShareGoal from "./ShareGoal";
-import { Button } from "@/components/ui/button";
-import { Share2 } from "lucide-react";
-
-interface Goal {
-  id: string;
-  title: string;
-  status: string;
-  description?: string | null;
-  target_date?: string | null;
-}
+import { Goal } from "@/types/goal";
 
 interface GoalCardProps {
   goal: Goal;

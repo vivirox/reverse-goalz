@@ -10,13 +10,15 @@ interface GoalStatsProps {
 const GoalStats = ({ goals }: GoalStatsProps) => {
   // Calculate statistics with proper status mapping
   const statusCounts = goals.reduce((acc, goal) => {
-    let status = goal.status.toLowerCase();
+    const status = goal.status.toLowerCase();
     // Map the status to a standardized format
-    if (status === 'in_progress') status = 'In progress';
-    else if (status === 'completed') status = 'Completed';
-    else status = 'Pending';
-    
-    acc[status] = (acc[status] || 0) + 1;
+    if (status === 'in_progress') {
+      acc['In Progress'] = (acc['In Progress'] || 0) + 1;
+    } else if (status === 'completed') {
+      acc['Completed'] = (acc['Completed'] || 0) + 1;
+    } else {
+      acc['Pending'] = (acc['Pending'] || 0) + 1;
+    }
     return acc;
   }, {} as Record<string, number>);
 
@@ -27,7 +29,7 @@ const GoalStats = ({ goals }: GoalStatsProps) => {
 
   const COLORS = {
     'Completed': 'hsl(var(--primary))',
-    'In progress': 'hsl(var(--secondary))',
+    'In Progress': 'hsl(var(--secondary))',
     'Pending': 'hsl(var(--muted))'
   };
 

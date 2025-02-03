@@ -70,12 +70,8 @@ const Dashboard = () => {
   return (
     <div className="min-h-screen p-4 md:p-8 bg-background">
       <div className="max-w-4xl mx-auto space-y-8">
-        <div className="grid gap-8 md:grid-cols-2">
-          <GoalStats goals={goals} />
-          <div className="md:col-span-2">
-            <GoalList goals={goals} />
-          </div>
-        </div>
+        <GoalStats goals={goals} />
+        <GoalList goals={goals} />
       </div>
     </div>
   );
