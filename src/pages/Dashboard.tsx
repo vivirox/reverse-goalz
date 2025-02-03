@@ -1,50 +1,21 @@
 import { useEffect, useState } from "react";
-import { Terminal } from "@/components/Terminal";
+import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { useNavigate } from "react-router-dom";
-import DashboardHeader from "@/components/dashboard/DashboardHeader";
-import GoalAnalyzer from "@/components/dashboard/GoalAnalyzer";
 import GoalList from "@/components/dashboard/GoalList";
 import GoalStats from "@/components/dashboard/GoalStats";
-
-interface Goal {
-  id: string;
-  title: string;
-  status: string;
-  description?: string | null;
-  target_date?: string | null;
-  user_id: string;
-}
+import { Goal } from "@/types/goal";
 
 const Dashboard = () => {
   const [goals, setGoals] = useState<Goal[]>([]);
+  const [loading, setLoading] = useState(true);
   const { toast } = useToast();
   const navigate = useNavigate();
-  const [loading, setLoading] = useState(true);
-  const [analyzing, setAnalyzing] = useState(false);
-  const [hackerMessages] = useState([
-    "Hacking the mainframe...",
-    "Bypassing neural networks...",
-    "Decoding quantum algorithms...",
-    "Infiltrating the matrix...",
-    "Running cyber protocols...",
-  ]);
-  const [currentMessage, setCurrentMessage] = useState(0);
 
   useEffect(() => {
     checkUser();
     fetchGoals();
   }, []);
-
-  useEffect(() => {
-    if (analyzing) {
-      const interval = setInterval(() => {
-        setCurrentMessage((prev) => (prev + 1) % hackerMessages.length);
-      }, 800);
-      return () => clearInterval(interval);
-    }
-  }, [analyzing, hackerMessages]);
 
   const checkUser = async () => {
     try {
@@ -59,8 +30,6 @@ const Dashboard = () => {
         description: "Failed to check authentication status",
         variant: "destructive",
       });
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -76,6 +45,7 @@ const Dashboard = () => {
         .order('created_at', { ascending: false });
 
       if (error) throw error;
+      
       setGoals(data || []);
     } catch (error: any) {
       console.error('Error fetching goals:', error);
@@ -84,73 +54,8 @@ const Dashboard = () => {
         description: "Failed to fetch goals",
         variant: "destructive",
       });
-    }
-  };
-
-  const handleAddGoal = async (value: string) => {
-    try {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) {
-        toast({
-          title: "Error",
-          description: "You must be logged in to add goals",
-          variant: "destructive",
-        });
-        return;
-      }
-
-      setAnalyzing(true);
-
-      const aiResponse = await supabase.functions.invoke('analyze-goal', {
-        body: { goal: value }
-      });
-
-      if (aiResponse.error) throw aiResponse.error;
-
-      const { data, error } = await supabase
-        .from('goals')
-        .insert([
-          {
-            title: value,
-            status: 'pending',
-            user_id: session.user.id,
-            description: aiResponse.data.analysis
-          }
-        ])
-        .select()
-        .single();
-
-      if (error) throw error;
-
-      setGoals(prev => [data, ...prev]);
-      toast({
-        title: "Success",
-        description: "Goal added successfully",
-      });
-    } catch (error: any) {
-      console.error('Error adding goal:', error);
-      toast({
-        title: "Error",
-        description: error.message,
-        variant: "destructive",
-      });
     } finally {
-      setAnalyzing(false);
-    }
-  };
-
-  const handleLogout = async () => {
-    try {
-      const { error } = await supabase.auth.signOut();
-      if (error) throw error;
-      navigate('/');
-    } catch (error: any) {
-      console.error('Error logging out:', error);
-      toast({
-        title: "Error",
-        description: "Failed to log out",
-        variant: "destructive",
-      });
+      setLoading(false);
     }
   };
 
@@ -165,25 +70,12 @@ const Dashboard = () => {
   return (
     <div className="min-h-screen p-4 md:p-8 bg-background">
       <div className="max-w-4xl mx-auto space-y-8">
-        <DashboardHeader onLogout={handleLogout} />
-
         <div className="grid gap-8 md:grid-cols-2">
-          <Terminal
-            className="w-full md:col-span-2"
-            prompt="goal>"
-            placeholder="Enter your goal..."
-            onSubmit={handleAddGoal}
-          />
-
           <GoalStats goals={goals} />
-
-          <GoalAnalyzer 
-            analyzing={analyzing}
-            currentMessage={hackerMessages[currentMessage]}
-          />
+          <div className="md:col-span-2">
+            <GoalList goals={goals} />
+          </div>
         </div>
-
-        <GoalList goals={goals} />
       </div>
     </div>
   );
