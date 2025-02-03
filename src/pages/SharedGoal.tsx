@@ -19,9 +19,19 @@ const SharedGoal = () => {
           .from('goals')
           .select('*')
           .eq('id', id)
-          .single();
+          .maybeSingle();
 
         if (error) throw error;
+        
+        if (!data) {
+          toast({
+            title: "Goal not found",
+            description: "The requested goal could not be found",
+            variant: "destructive",
+          });
+          return;
+        }
+        
         setGoal(data);
       } catch (error: any) {
         console.error('Error fetching goal:', error);
@@ -35,7 +45,9 @@ const SharedGoal = () => {
       }
     };
 
-    fetchGoal();
+    if (id) {
+      fetchGoal();
+    }
   }, [id, toast]);
 
   if (loading) {
