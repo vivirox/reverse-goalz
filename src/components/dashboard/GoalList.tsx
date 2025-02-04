@@ -15,7 +15,7 @@ const GoalList = ({ goals }: GoalListProps) => {
   return (
     <div className="space-y-4">
       <CreateGoalDialog open={isOpen} onOpenChange={setIsOpen}>
-        <Button className="w-full mb-4">
+        <Button className="w-full mb-4 bg-primary hover:bg-primary/90 text-primary-foreground">
           <Plus className="mr-2 h-4 w-4" />
           Create New Goal
         </Button>
