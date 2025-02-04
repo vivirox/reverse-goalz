@@ -21,9 +21,15 @@ const GoalList = ({ goals }: GoalListProps) => {
         </Button>
       </CreateGoalDialog>
 
-      {goals.map((goal) => (
-        <GoalCard key={goal.id} goal={goal} />
-      ))}
+      {goals.length === 0 ? (
+        <div className="text-center text-muted-foreground p-8">
+          No goals yet. Create your first SMART goal!
+        </div>
+      ) : (
+        goals.map((goal) => (
+          <GoalCard key={goal.id} goal={goal} />
+        ))
+      )}
     </div>
   );
 };
