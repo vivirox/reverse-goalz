@@ -46,6 +46,7 @@ const Dashboard = () => {
 
       if (error) throw error;
       
+      console.log('Fetched goals:', data); // Add this line for debugging
       setGoals(data || []);
     } catch (error: any) {
       console.error('Error fetching goals:', error);
