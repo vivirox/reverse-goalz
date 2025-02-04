@@ -10,29 +10,23 @@ interface GoalStatsProps {
 const GoalStats = ({ goals }: GoalStatsProps) => {
   const statusCounts = goals.reduce((acc, goal) => {
     const status = goal.status.toLowerCase();
-    if (status === 'in_progress') {
-      acc['In Progress'] = (acc['In Progress'] || 0) + 1;
-    } else if (status === 'completed') {
-      acc['Completed'] = (acc['Completed'] || 0) + 1;
-    } else {
-      acc['Pending'] = (acc['Pending'] || 0) + 1;
-    }
+    acc[status] = (acc[status] || 0) + 1;
     return acc;
   }, {} as Record<string, number>);
 
   const data = Object.entries(statusCounts).map(([name, value]) => ({
-    name,
+    name: name.charAt(0).toUpperCase() + name.slice(1),
     value
   }));
 
   const COLORS = {
     'Completed': 'hsl(var(--primary))',
-    'In Progress': 'hsl(var(--secondary))',
+    'In_progress': 'hsl(var(--secondary))',
     'Pending': 'hsl(var(--muted))'
   };
 
   return (
-    <Card className="bg-background/50 backdrop-blur-sm neon-border">
+    <Card className="bg-background/50 backdrop-blur-sm border-2 border-primary shadow-[0_0_2px_#fff,inset_0_0_2px_#fff,0_0_5px_var(--primary)]">
       <CardHeader>
         <CardTitle className="text-xl text-primary">Goal Statistics</CardTitle>
       </CardHeader>
@@ -52,7 +46,7 @@ const GoalStats = ({ goals }: GoalStatsProps) => {
                 {data.map((entry, index) => (
                   <Cell 
                     key={`cell-${index}`} 
-                    fill={COLORS[entry.name as keyof typeof COLORS] || 'hsl(var(--muted))'}
+                    fill={COLORS[entry.name.replace(' ', '_') as keyof typeof COLORS] || 'hsl(var(--muted))'}
                     className="stroke-background stroke-2"
                   />
                 ))}

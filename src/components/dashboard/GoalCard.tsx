@@ -38,7 +38,7 @@ const GoalCard = ({ goal }: GoalCardProps) => {
   const targetDate = goal.target_date ? new Date(goal.target_date).toLocaleDateString() : null;
 
   return (
-    <Card className="bg-background/50 backdrop-blur-sm neon-border transition-all duration-300 hover:scale-[1.02]">
+    <Card className="bg-background/50 backdrop-blur-sm border-2 border-primary/50 shadow-[0_0_2px_#fff,inset_0_0_2px_#fff,0_0_5px_var(--primary)] transition-all duration-300 hover:scale-[1.02]">
       <CardHeader>
         <div className="flex justify-between items-start">
           <div>
