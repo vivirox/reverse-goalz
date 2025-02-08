@@ -1,0 +1,9 @@
+graph TD
+    A[Home '/'] --> B[Login '/login']
+    A --> C[Register '/register']
+    B --> D[Dashboard '/dashboard']
+    C --> D
+    D --> E[Goals List '/goals']
+    E --> F[Individual Goal '/goals/:id']
+    F --> G[Shared Goal View '/goals/:id/share']
+    H[404 Not Found '/404'] --> A

@@ -17,6 +17,8 @@ const Index = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isSignUp, setIsSignUp] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [validationError, setValidationError] = useState<string | null>(null);
 
   useEffect(() => {
     const timer = setTimeout(() => setVisible(true), 1000);
@@ -42,8 +44,31 @@ const Index = () => {
     }
   };
 
+  const validateForm = () => {
+    if (!email) {
+      setValidationError('Email is required');
+      return false;
+    }
+    if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(email)) {
+      setValidationError('Invalid email address');
+      return false;
+    }
+    if (!password) {
+      setValidationError('Password is required');
+      return false;
+    }
+    if (isSignUp && password.length < 6) {
+      setValidationError('Password must be at least 6 characters');
+      return false;
+    }
+    setValidationError(null);
+    return true;
+  };
+
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!validateForm()) return;
+    setIsSubmitting(true);
     try {
       let result;
       if (isSignUp) {
@@ -78,6 +103,8 @@ const Index = () => {
         description: error.message,
         variant: "destructive",
       });
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -132,8 +159,18 @@ const Index = () => {
                   required
                 />
               </div>
-              <Button type="submit" className="w-full">
-                {isSignUp ? 'Sign Up' : 'Login'}
+              {validationError && (
+                <p className="text-sm text-destructive">{validationError}</p>
+              )}
+              <Button type="submit" className="w-full" disabled={isSubmitting}>
+                {isSubmitting ? (
+                  <span className="flex items-center gap-2">
+                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-background border-r-foreground" />
+                    {isSignUp ? 'Signing up...' : 'Logging in...'}
+                  </span>
+                ) : (
+                  isSignUp ? 'Sign Up' : 'Login'
+                )}
               </Button>
             </form>
             
