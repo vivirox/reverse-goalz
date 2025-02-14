@@ -1,8 +1,10 @@
+
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
 import Index from '../pages/Index';
 import { supabase } from '../integrations/supabase/client';
+import { AuthError } from '@supabase/supabase-js';
 
 vi.mock('../integrations/supabase/client', () => ({
   supabase: {
@@ -110,13 +112,17 @@ describe('Index Component', () => {
   });
 
   it('should display error message when login fails', async () => {
+    const mockAuthError: AuthError = {
+      name: 'AuthError',
+      message: 'Invalid credentials',
+      status: 401,
+      code: 'invalid_credentials',
+      __isAuthError: true
+    };
+
     vi.mocked(supabase.auth.signInWithPassword).mockResolvedValueOnce({
       data: { user: null, session: null },
-      error: {
-        message: 'Invalid credentials',
-        name: 'AuthError',
-        status: 401
-      }
+      error: mockAuthError
     });
 
     render(
