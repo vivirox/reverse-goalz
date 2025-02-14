@@ -1,9 +1,10 @@
+
 import React, { lazy, Suspense } from 'react';
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import MatrixRain from "./components/MatrixRain";
 import Index from "./pages/Index";
@@ -13,7 +14,14 @@ import NotFound from "./pages/NotFound";
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 const Goals = lazy(() => import('./pages/Goals'));
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: 1,
+      refetchOnWindowFocus: false,
+    },
+  },
+});
 
 const LoadingSpinner = () => (
   <div className="min-h-screen flex items-center justify-center">
@@ -43,4 +51,5 @@ const App = () => (
     </BrowserRouter>
   </ErrorBoundary>
 );
+
 export default App;
