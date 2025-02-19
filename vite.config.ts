@@ -10,6 +10,9 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: 8080,
+    allowedHosts: [
+    'ffa6fc66-1c32-412a-b41c-541642850c6f.lovableproject.com'
+    ],
   },
   plugins: [
     react(),
