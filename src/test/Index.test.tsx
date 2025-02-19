@@ -112,7 +112,7 @@ describe('Index Component', () => {
   });
 
   it('should display error message when login fails', async () => {
-    const mockAuthError = new AuthApiError('Invalid credentials', 401);
+    const mockAuthError = new AuthApiError('Invalid credentials', 401, 'invalid_credentials');
 
     vi.mocked(supabase.auth.signInWithPassword).mockResolvedValueOnce({
       data: { user: null, session: null },
