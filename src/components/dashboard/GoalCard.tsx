@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -12,6 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import GoalDialog from "@/components/ui/goal-dialog";
 
 interface GoalCardProps {
   goal: Goal;
@@ -67,13 +67,11 @@ const GoalCard = ({ goal }: GoalCardProps) => {
     if (status.toLowerCase() === 'completed') return 100;
     if (status.toLowerCase() === 'pending') return 0;
     
-    // Calculate progress based on subtasks
     if (subtasks.length > 0) {
       const completedTasks = subtasks.filter(task => task.completed).length;
       return Math.round((completedTasks / subtasks.length) * 100);
     }
     
-    // Default to 50% for in_progress without subtasks
     return status.toLowerCase() === 'in_progress' ? 50 : 0;
   };
 
@@ -160,57 +158,29 @@ const GoalCard = ({ goal }: GoalCardProps) => {
     <Card className="bg-background/50 backdrop-blur-sm border-2 border-primary/50 shadow-[0_0_2px_#fff,inset_0_0_2px_#fff,0_0_5px_var(--primary)] transition-all duration-300 hover:scale-[1.02]">
       <CardHeader>
         <div className="flex justify-between items-start">
-          <div className="flex-1">
-            {isEditing ? (
-              <div className="space-y-4">
-                <div>
-                  <Input
-                    value={editedTitle}
-                    onChange={(e) => setEditedTitle(e.target.value)}
-                    placeholder="Goal title"
-                    className="text-xl font-semibold"
-                  />
-                </div>
-                <div>
-                  <Input
-                    type="date"
-                    value={editedDate}
-                    onChange={(e) => setEditedDate(e.target.value)}
-                    className="w-full"
-                  />
-                </div>
-              </div>
-            ) : (
-              <>
-                <CardTitle className="text-xl text-primary">{goal.title}</CardTitle>
-                <CardDescription className="text-muted-foreground mt-1">
-                  Status: {goal.status}
-                  {targetDate && ` | Target: ${targetDate}`}
-                </CardDescription>
-              </>
-            )}
+          <div>
+            <CardTitle className="text-xl text-primary">{goal.title}</CardTitle>
+            <CardDescription className="text-muted-foreground mt-1">
+              Status: {goal.status}
+              {targetDate && ` | Target: ${targetDate}`}
+            </CardDescription>
           </div>
           <div className="flex items-start gap-2">
             <ShareGoal goal={goal} />
-            {isEditing ? (
+            <GoalDialog 
+              goal={goal} 
+              mode="edit" 
+              open={isEditing}
+              onOpenChange={setIsEditing}
+            >
               <Button
                 variant="ghost"
                 size="icon"
-                onClick={handleSave}
-                className="h-8 w-8"
-              >
-                <Save className="h-4 w-4" />
-              </Button>
-            ) : (
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => setIsEditing(true)}
                 className="h-8 w-8"
               >
                 <Edit2 className="h-4 w-4" />
               </Button>
-            )}
+            </GoalDialog>
             <div className="flex gap-2">
               {achievements.map((achievement, index) => (
                 <AchievementBadge key={index} label={achievement} />
