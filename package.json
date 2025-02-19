@@ -95,5 +95,11 @@
   },
   "trustedDependencies": [
     "@swc/core"
-  ]
+  ],
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@swc/core",
+      "esbuild"
+    ]
+  }
 }
