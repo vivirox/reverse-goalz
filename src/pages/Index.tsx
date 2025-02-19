@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { useNavigate } from 'react-router-dom';
@@ -117,7 +118,7 @@ const Index = () => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center relative overflow-hidden bg-background">
+    <div className="min-h-screen flex flex-col items-center justify-center relative overflow-hidden bg-transparent">
       <div className={cn(
         "z-10 text-center space-y-8 max-w-4xl px-4",
         visible ? "opacity-100 transform translate-y-0" : "opacity-0 transform translate-y-10",
@@ -130,7 +131,7 @@ const Index = () => {
           Hack your future, one goal at a time.
         </p>
         
-        <Card className="w-full max-w-md mx-auto bg-background/50 backdrop-blur-sm neon-border">
+        <Card className="w-full max-w-md mx-auto bg-background/30 backdrop-blur-md border border-white/10 shadow-xl">
           <CardHeader>
             <CardTitle className="font-mono">{isSignUp ? 'Create Account' : 'Login'}</CardTitle>
             <CardDescription>Enter your credentials to {isSignUp ? 'sign up' : 'login'}</CardDescription>
@@ -146,6 +147,7 @@ const Index = () => {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
                   required
+                  className="bg-background/50 border-white/20"
                 />
               </div>
               <div className="space-y-2">
@@ -157,6 +159,7 @@ const Index = () => {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
                   required
+                  className="bg-background/50 border-white/20"
                 />
               </div>
               {validationError && (
@@ -178,7 +181,7 @@ const Index = () => {
               <Button
                 variant="link"
                 onClick={() => setIsSignUp(!isSignUp)}
-                className="text-primary"
+                className="text-primary hover:text-primary/80"
               >
                 {isSignUp ? 'Already have an account? Login' : 'Need an account? Sign Up'}
               </Button>
@@ -187,9 +190,7 @@ const Index = () => {
         </Card>
       </div>
 
-      <div className="fixed inset-0 pointer-events-none opacity-20">
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-transparent z-20" />
-      </div>
+      <div className="fixed inset-0 pointer-events-none bg-gradient-to-b from-background/5 via-background/10 to-background/20" />
     </div>
   );
 };
