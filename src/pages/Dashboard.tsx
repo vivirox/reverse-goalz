@@ -1,9 +1,9 @@
+
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import GoalList from "@/components/dashboard/GoalList";
-import GoalStats from "@/components/dashboard/GoalStats";
 import { Goal } from "@/types/goal";
 
 const Dashboard = () => {
@@ -70,8 +70,7 @@ const Dashboard = () => {
   return (
     <div className="min-h-screen p-4 md:p-8 bg-background">
       <div className="max-w-4xl mx-auto space-y-8">
-        <GoalStats goals={goals} />
-        <GoalList goals={goals} />
+        <GoalList goals={goals} onGoalsUpdate={fetchGoals} />
       </div>
     </div>
   );
