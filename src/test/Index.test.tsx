@@ -1,7 +1,6 @@
-
 import { describe, it, expect, vi } from 'vitest';
 import { render } from '@testing-library/react';
-import * as rtl from '@testing-library/react';
+import { screen, waitFor, fireEvent } from '@testing-library/dom';
 import { BrowserRouter } from 'react-router-dom';
 import Index from '../pages/Index';
 import { supabase } from '../integrations/supabase/client';
@@ -44,10 +43,10 @@ describe('Index Component', () => {
       </BrowserRouter>
     );
     
-    await rtl.waitFor(() => {
-      expect(rtl.screen.getByRole('heading', { name: /login/i })).toBeInTheDocument();
-      expect(rtl.screen.getByRole('textbox', { name: /email/i })).toBeInTheDocument();
-      expect(rtl.screen.getByLabelText(/password/i)).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { name: /login/i })).toBeInTheDocument();
+      expect(screen.getByRole('textbox', { name: /email/i })).toBeInTheDocument();
+      expect(screen.getByLabelText(/password/i)).toBeInTheDocument();
     });
   });
 
@@ -58,13 +57,13 @@ describe('Index Component', () => {
       </BrowserRouter>
     );
 
-    await rtl.waitFor(() => {
-      const switchButton = rtl.screen.getByRole('button', { name: /need an account\? sign up/i });
-      rtl.fireEvent.click(switchButton);
+    await waitFor(() => {
+      const switchButton = screen.getByRole('button', { name: /need an account\? sign up/i });
+      fireEvent.click(switchButton);
     });
 
-    expect(rtl.screen.getByRole('heading', { name: /create account/i })).toBeInTheDocument();
-    expect(rtl.screen.getByRole('button', { name: /already have an account\? login/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /create account/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /already have an account\? login/i })).toBeInTheDocument();
   });
 
   it('should successfully log in user with valid credentials', async () => {
@@ -93,18 +92,18 @@ describe('Index Component', () => {
       </BrowserRouter>
     );
 
-    await rtl.waitFor(() => {
-      const emailInput = rtl.screen.getByRole('textbox', { name: /email/i });
-      const passwordInput = rtl.screen.getByLabelText(/password/i);
+    await waitFor(() => {
+      const emailInput = screen.getByRole('textbox', { name: /email/i });
+      const passwordInput = screen.getByLabelText(/password/i);
       
-      rtl.fireEvent.change(emailInput, { target: { value: 'test@example.com' } });
-      rtl.fireEvent.change(passwordInput, { target: { value: 'password123' } });
+      fireEvent.change(emailInput, { target: { value: 'test@example.com' } });
+      fireEvent.change(passwordInput, { target: { value: 'password123' } });
 
-      const loginButton = rtl.screen.getByRole('button', { name: /login/i });
-      rtl.fireEvent.click(loginButton);
+      const loginButton = screen.getByRole('button', { name: /login/i });
+      fireEvent.click(loginButton);
     });
 
-    await rtl.waitFor(() => {
+    await waitFor(() => {
       expect(supabase.auth.signInWithPassword).toHaveBeenCalledWith({
         email: 'test@example.com',
         password: 'password123'
@@ -126,19 +125,19 @@ describe('Index Component', () => {
       </BrowserRouter>
     );
 
-    await rtl.waitFor(() => {
-      const emailInput = rtl.screen.getByRole('textbox', { name: /email/i });
-      const passwordInput = rtl.screen.getByLabelText(/password/i);
+    await waitFor(() => {
+      const emailInput = screen.getByRole('textbox', { name: /email/i });
+      const passwordInput = screen.getByLabelText(/password/i);
 
-      rtl.fireEvent.change(emailInput, { target: { value: 'test@example.com' } });
-      rtl.fireEvent.change(passwordInput, { target: { value: 'wrongpassword' } });
+      fireEvent.change(emailInput, { target: { value: 'test@example.com' } });
+      fireEvent.change(passwordInput, { target: { value: 'wrongpassword' } });
 
-      const loginButton = rtl.screen.getByRole('button', { name: /login/i });
-      rtl.fireEvent.click(loginButton);
+      const loginButton = screen.getByRole('button', { name: /login/i });
+      fireEvent.click(loginButton);
     });
 
-    await rtl.waitFor(() => {
-      expect(rtl.screen.getByText('Invalid credentials')).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByText('Invalid credentials')).toBeInTheDocument();
     });
   });
 });
