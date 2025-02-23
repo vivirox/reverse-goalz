@@ -1,5 +1,7 @@
+
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render } from '@testing-library/react';
+import * as rtl from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
 import Dashboard from '../pages/Dashboard';
 import { supabase } from '../integrations/supabase/client';
@@ -40,8 +42,8 @@ describe('Dashboard Component', () => {
       </BrowserRouter>
     );
 
-    await waitFor(() => {
-      expect(screen.getByText('Loading...')).toBeInTheDocument();
+    await rtl.waitFor(() => {
+      expect(rtl.screen.getByText('Loading...')).toBeInTheDocument();
     });
   });
 
@@ -85,8 +87,8 @@ describe('Dashboard Component', () => {
       </BrowserRouter>
     );
 
-    await waitFor(() => {
-      expect(screen.queryByText('Loading...')).not.toBeInTheDocument();
+    await rtl.waitFor(() => {
+      expect(rtl.screen.queryByText('Loading...')).not.toBeInTheDocument();
     });
   });
 
@@ -125,8 +127,8 @@ describe('Dashboard Component', () => {
       </BrowserRouter>
     );
 
-    await waitFor(() => {
-      expect(screen.queryByText('Loading...')).not.toBeInTheDocument();
+    await rtl.waitFor(() => {
+      expect(rtl.screen.queryByText('Loading...')).not.toBeInTheDocument();
     });
   });
 });
