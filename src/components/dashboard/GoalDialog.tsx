@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Dialog,
   DialogContent,
@@ -36,9 +36,27 @@ const GoalDialog = ({ goal, open, onOpenChange, children, mode }: GoalDialogProp
     goal?.target_date ? new Date(goal?.target_date) : undefined
   );
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [userId, setUserId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const getUser = async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      setUserId(session?.user?.id || null);
+    };
+    getUser();
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!userId) {
+      toast({
+        title: "Error",
+        description: "You must be logged in to create or edit goals.",
+        variant: "destructive",
+      });
+      return;
+    }
+    
     setIsSubmitting(true);
 
     try {
@@ -60,14 +78,13 @@ const GoalDialog = ({ goal, open, onOpenChange, children, mode }: GoalDialogProp
           description: "Your goal has been updated successfully.",
         });
       } else {
-        const { error } = await supabase.from("goals").insert([
-          {
-            title,
-            description,
-            target_date: targetDate?.toISOString(),
-            status: "pending",
-          },
-        ]);
+        const { error } = await supabase.from("goals").insert({
+          title,
+          description,
+          target_date: targetDate?.toISOString(),
+          status: "pending",
+          user_id: userId,
+        });
 
         if (error) throw error;
 

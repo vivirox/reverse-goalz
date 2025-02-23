@@ -3,15 +3,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Progress } from "@/components/ui/progress";
 import ReactMarkdown from 'react-markdown';
 import { Button } from "@/components/ui/button";
-import { Edit2, Check, X, Save } from "lucide-react";
+import { Edit2, Check, X } from "lucide-react";
 import AchievementBadge from "./AchievementBadge";
 import ShareGoal from "./ShareGoal";
 import { Goal } from "@/types/goal";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import GoalDialog from "@/components/ui/goal-dialog";
+import GoalDialog from "./GoalDialog";
 
 interface GoalCardProps {
   goal: Goal;
