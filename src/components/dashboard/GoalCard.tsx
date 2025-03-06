@@ -65,7 +65,34 @@ const GoalCard = ({ goal, onDelete }: GoalCardProps) => {
     }
   };
 
+  // Format the description to highlight SMART goals format if present
+  const formatDescription = (description: string) => {
+    if (!description) return "";
+    
+    // Replace potential challenges section with positive reinforcement
+    let formattedDesc = description
+      .replace(/##\s*Potential Challenges[\s\S]*?(?=##|$)/gm, 
+              "## Positive Reinforcement\n\nYou've got this! Remember your strengths and stay motivated with these smaller, achievable steps. Each milestone you complete brings you closer to your goal.\n\n");
+    
+    // Make subgoals more concise if they're too verbose
+    formattedDesc = formattedDesc.replace(
+      /- \[([ x])\] (.*?)(?=\n|$)/g, 
+      (match, checkStatus, text) => {
+        // If text is too long (over 100 chars), make it more concise
+        if (text.length > 100) {
+          // Extract key points and create a shorter version
+          const shorter = text.split('.')[0] + '.';
+          return `- [${checkStatus}] ${shorter}`;
+        }
+        return match;
+      }
+    );
+    
+    return formattedDesc;
+  };
+
   const progress = getProgress(goal.status);
+  const formattedDescription = goal.description ? formatDescription(goal.description) : "";
 
   return (
     <Card className="bg-background/50 backdrop-blur-sm border-2 border-primary/50 shadow-[0_0_2px_#fff,inset_0_0_2px_#fff,0_0_5px_var(--primary)] transition-all duration-300 hover:scale-[1.02]">
@@ -129,9 +156,9 @@ const GoalCard = ({ goal, onDelete }: GoalCardProps) => {
           </div>
           <Progress value={progress} className="h-2" />
         </div>
-        {goal.description && (
+        {formattedDescription && (
           <div className="prose prose-invert max-w-none prose-p:text-muted-foreground prose-headings:text-primary prose-strong:text-foreground">
-            <ReactMarkdown>{goal.description}</ReactMarkdown>
+            <ReactMarkdown>{formattedDescription}</ReactMarkdown>
           </div>
         )}
         <div className="flex justify-end gap-2 pt-4">

@@ -1,3 +1,4 @@
+
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import "https://deno.land/x/xhr@0.1.0/mod.ts";
 
@@ -25,11 +26,19 @@ serve(async (req) => {
         messages: [
           {
             role: 'system',
-            content: 'You are a cool, casual AI assistant that helps break down goals into actionable steps. Use informal language, emojis, and a friendly tone. For each goal, provide: 1) A quick take on how achievable it is 2) 3-5 concrete next steps 3) Potential roadblocks and how to dodge them. Format your response in markdown with sections and bullet points. Keep it fun and encouraging!'
+            content: `You are a helpful and motivating AI assistant that helps users break down goals into SMART format (Specific, Measurable, Achievable, Relevant, Time-bound) and actionable steps.
+
+For each goal, provide:
+1) A brief analysis on how to make this goal SMART if it's not already 
+2) Transform the goal into SMART format 
+3) Break it down into exactly 5 concise, actionable sub-goals/milestones (using checklist format with "- [ ]")
+4) Add a brief "Positive Reinforcement" section with encouraging words
+
+Format your response in markdown with clear headings (##) for each section. Keep everything brief, clear, and actionable. No item should be too verbose or longer than a sentence or two. Focus on actionable steps rather than theory.`
           },
           {
             role: 'user',
-            content: `Hey, can you help me achieve this goal? ${goal}`
+            content: `Help me make this goal SMART and break it down into actionable sub-goals: ${goal}`
           }
         ],
       }),
