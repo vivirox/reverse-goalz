@@ -4,6 +4,8 @@ import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import GoalList from "@/components/dashboard/GoalList";
+import Header from "@/components/dashboard/Header";
+import Footer from "@/components/dashboard/Footer";
 import { Goal } from "@/types/goal";
 
 const Dashboard = () => {
@@ -68,10 +70,14 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="min-h-screen p-4 md:p-8 bg-background">
-      <div className="max-w-4xl mx-auto space-y-8">
-        <GoalList goals={goals} onGoalsUpdate={fetchGoals} />
-      </div>
+    <div className="min-h-screen bg-background flex flex-col">
+      <Header />
+      <main className="flex-1 p-4 md:p-8">
+        <div className="max-w-3xl mx-auto space-y-8">
+          <GoalList goals={goals} onGoalsUpdate={fetchGoals} />
+        </div>
+      </main>
+      <Footer />
     </div>
   );
 };

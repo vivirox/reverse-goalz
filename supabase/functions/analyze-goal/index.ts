@@ -34,7 +34,9 @@ For each goal, provide:
 3) Break it down into exactly 5 concise, actionable sub-goals/milestones (using checklist format with "- [ ]")
 4) Add a brief "Positive Reinforcement" section with encouraging words
 
-Format your response in markdown with clear headings (##) for each section. Keep everything brief, clear, and actionable. No item should be too verbose or longer than a sentence or two. Focus on actionable steps rather than theory.`
+Format your response in markdown with clear headings (##) for each section. Keep everything brief, clear, and actionable. No item should be too verbose or longer than a sentence or two. Focus on actionable steps rather than theory.
+
+DO NOT include any "Potential Challenges" section.`
           },
           {
             role: 'user',

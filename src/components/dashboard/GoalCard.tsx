@@ -65,14 +65,13 @@ const GoalCard = ({ goal, onDelete }: GoalCardProps) => {
     }
   };
 
-  // Format the description to highlight SMART goals format if present
+  // Format the description to completely remove "Potential Challenges" section
+  // and standardize goal formatting
   const formatDescription = (description: string) => {
     if (!description) return "";
     
-    // Replace potential challenges section with positive reinforcement
-    let formattedDesc = description
-      .replace(/##\s*Potential Challenges[\s\S]*?(?=##|$)/gm, 
-              "## Positive Reinforcement\n\nYou've got this! Remember your strengths and stay motivated with these smaller, achievable steps. Each milestone you complete brings you closer to your goal.\n\n");
+    // Remove Potential Challenges section completely
+    let formattedDesc = description.replace(/##\s*Potential Challenges[\s\S]*?(?=##|$)/gm, "");
     
     // Make subgoals more concise if they're too verbose
     formattedDesc = formattedDesc.replace(
@@ -95,7 +94,7 @@ const GoalCard = ({ goal, onDelete }: GoalCardProps) => {
   const formattedDescription = goal.description ? formatDescription(goal.description) : "";
 
   return (
-    <Card className="bg-background/50 backdrop-blur-sm border-2 border-primary/50 shadow-[0_0_2px_#fff,inset_0_0_2px_#fff,0_0_5px_var(--primary)] transition-all duration-300 hover:scale-[1.02]">
+    <Card className="bg-background/70 backdrop-blur-sm border-2 border-primary/30 shadow-[0_0_2px_#fff,inset_0_0_2px_#fff,0_0_5px_var(--primary)] transition-all duration-300 hover:scale-[1.02] max-w-md mx-auto">
       <CardHeader>
         <div className="flex justify-between items-start">
           <div>
