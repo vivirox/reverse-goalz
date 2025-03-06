@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import {
   Dialog,
@@ -24,11 +23,12 @@ interface GoalDialogProps {
   goal?: Goal;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  onSuccess?: () => void;
   children?: React.ReactNode;
   mode: "create" | "edit";
 }
 
-const GoalDialog = ({ goal, open, onOpenChange, children, mode }: GoalDialogProps) => {
+const GoalDialog = ({ goal, open, onOpenChange, onSuccess, children, mode }: GoalDialogProps) => {
   const { toast } = useToast();
   const [title, setTitle] = useState(goal?.title || "");
   const [description, setDescription] = useState(goal?.description || "");
@@ -100,8 +100,12 @@ const GoalDialog = ({ goal, open, onOpenChange, children, mode }: GoalDialogProp
       setTargetDate(undefined);
       onOpenChange?.(false);
       
-      // Refresh the page to show updated data
-      window.location.reload();
+      // Call onSuccess callback if provided
+      if (onSuccess) onSuccess();
+      else {
+        // Fallback to reload if no callback
+        window.location.reload();
+      }
     } catch (error) {
       console.error("Error saving goal:", error);
       toast({

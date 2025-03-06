@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -53,6 +54,17 @@ const SharedGoal = () => {
     fetchGoal();
   }, [id, toast]);
 
+  // Dummy function for onDelete as it's required by GoalCard props
+  // In shared view, we don't actually want to delete the goal
+  const handleDeleteDummy = () => {
+    console.log("Delete operation not allowed in shared view");
+    toast({
+      title: "Not allowed",
+      description: "You cannot delete a shared goal from this view",
+      variant: "destructive",
+    });
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -84,7 +96,7 @@ const SharedGoal = () => {
             Back to home
           </Link>
         </Button>
-        <GoalCard goal={goal} />
+        <GoalCard goal={goal} onDelete={handleDeleteDummy} />
       </div>
     </div>
   );
