@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -65,21 +64,15 @@ const GoalCard = ({ goal, onDelete }: GoalCardProps) => {
     }
   };
 
-  // Format the description to completely remove "Potential Challenges" section
-  // and standardize goal formatting
   const formatDescription = (description: string) => {
     if (!description) return "";
     
-    // Remove Potential Challenges section completely
     let formattedDesc = description.replace(/##\s*Potential Challenges[\s\S]*?(?=##|$)/gm, "");
     
-    // Make subgoals more concise if they're too verbose
     formattedDesc = formattedDesc.replace(
       /- \[([ x])\] (.*?)(?=\n|$)/g, 
       (match, checkStatus, text) => {
-        // If text is too long (over 100 chars), make it more concise
         if (text.length > 100) {
-          // Extract key points and create a shorter version
           const shorter = text.split('.')[0] + '.';
           return `- [${checkStatus}] ${shorter}`;
         }
@@ -94,7 +87,7 @@ const GoalCard = ({ goal, onDelete }: GoalCardProps) => {
   const formattedDescription = goal.description ? formatDescription(goal.description) : "";
 
   return (
-    <Card className="bg-background/70 backdrop-blur-sm border-2 border-primary/30 shadow-[0_0_2px_#fff,inset_0_0_2px_#fff,0_0_5px_var(--primary)] transition-all duration-300 hover:scale-[1.02] max-w-md mx-auto">
+    <Card className="bg-background/70 backdrop-blur-sm border-2 border-primary/30 shadow-[0_0_2px_#fff,inset_0_0_2px_#fff,0_0_5px_var(--primary)] transition-all duration-300 hover:scale-[1.02] max-w-2xl mx-auto">
       <CardHeader>
         <div className="flex justify-between items-start">
           <div>

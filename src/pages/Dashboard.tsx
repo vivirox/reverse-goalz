@@ -73,7 +73,7 @@ const Dashboard = () => {
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
       <main className="flex-1 p-4 md:p-8">
-        <div className="max-w-3xl mx-auto space-y-8">
+        <div className="max-w-4xl mx-auto space-y-8">
           <GoalList goals={goals} onGoalsUpdate={fetchGoals} />
         </div>
       </main>

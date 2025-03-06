@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -27,7 +28,7 @@ const Goals = () => {
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
       <main className="flex-1 p-4 md:p-8">
-        <div className="max-w-3xl mx-auto space-y-8">
+        <div className="max-w-4xl mx-auto space-y-8">
           <h1>Goals</h1>
           <p>This is the Goals page. Here you can manage your goals.</p>
         </div>
