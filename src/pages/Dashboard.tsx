@@ -1,12 +1,14 @@
 
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import GoalList from "@/components/dashboard/GoalList";
 import Header from "@/components/dashboard/Header";
 import Footer from "@/components/dashboard/Footer";
 import { Goal } from "@/types/goal";
+import { Button } from "@/components/ui/button";
+import { Plus } from "lucide-react";
 
 const Dashboard = () => {
   const [goals, setGoals] = useState<Goal[]>([]);
@@ -74,6 +76,15 @@ const Dashboard = () => {
       <Header />
       <main className="flex-1 p-4 md:p-8">
         <div className="max-w-4xl mx-auto space-y-8">
+          <div className="flex justify-end">
+            <Button 
+              className="bg-primary hover:bg-primary/90 text-primary-foreground border-2 border-primary shadow-[0_0_2px_#fff,inset_0_0_2px_#fff,0_0_5px_var(--primary),0_0_15px_var(--primary),0_0_30px_var(--primary)]"
+              onClick={() => navigate("/goals")}
+            >
+              <Plus className="mr-2 h-4 w-4" />
+              Create New Goal with AI
+            </Button>
+          </div>
           <GoalList goals={goals} onGoalsUpdate={fetchGoals} />
         </div>
       </main>
