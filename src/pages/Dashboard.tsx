@@ -78,7 +78,7 @@ const Dashboard = () => {
         <div className="max-w-4xl mx-auto space-y-8">
           <div className="flex justify-end">
             <Button 
-              className="bg-primary hover:bg-primary/90 text-primary-foreground border-2 border-primary shadow-[0_0_2px_#fff,inset_0_0_2px_#fff,0_0_5px_var(--primary),0_0_15px_var(--primary),0_0_30px_var(--primary)]"
+              className="bg-secondary hover:bg-secondary/90 text-secondary-foreground shadow-md border border-secondary/30"
               onClick={() => navigate("/goals")}
             >
               <Plus className="mr-2 h-4 w-4" />
