@@ -76,13 +76,13 @@ const Dashboard = () => {
       <Header />
       <main className="flex-1 p-4 md:p-8">
         <div className="max-w-4xl mx-auto space-y-8">
-          <div className="flex justify-end">
+          <div className="flex justify-center mb-8">
             <Button 
-              className="bg-[#0EA5E9] hover:bg-[#0EA5E9]/80 text-white font-bold px-6 py-3 shadow-lg border-2 border-[#0EA5E9]/50 rounded-md transition-all duration-200"
+              className="bg-[#0EA5E9] hover:bg-[#0EA5E9]/80 text-white font-bold px-8 py-6 shadow-xl border-2 border-[#0EA5E9]/50 rounded-lg transition-all duration-200 animate-pulse"
               onClick={() => navigate("/goals")}
             >
-              <Plus className="mr-2 h-5 w-5" />
-              Create New Goal with AI
+              <Plus className="mr-2 h-6 w-6" />
+              <span className="text-lg">Create New Goal with AI</span>
             </Button>
           </div>
           <GoalList goals={goals} onGoalsUpdate={fetchGoals} />
