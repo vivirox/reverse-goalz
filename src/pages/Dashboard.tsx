@@ -78,10 +78,10 @@ const Dashboard = () => {
         <div className="max-w-4xl mx-auto space-y-8">
           <div className="flex justify-end">
             <Button 
-              className="bg-secondary hover:bg-secondary/90 text-secondary-foreground shadow-md border border-secondary/30"
+              className="bg-[#0EA5E9] hover:bg-[#0EA5E9]/80 text-white font-bold px-6 py-3 shadow-lg border-2 border-[#0EA5E9]/50 rounded-md transition-all duration-200"
               onClick={() => navigate("/goals")}
             >
-              <Plus className="mr-2 h-4 w-4" />
+              <Plus className="mr-2 h-5 w-5" />
               Create New Goal with AI
             </Button>
           </div>
