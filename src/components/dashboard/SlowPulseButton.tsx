@@ -13,7 +13,7 @@ const SlowPulseButton = ({ children, onClick, className = "" }: SlowPulseButtonP
     <Button
       className={`bg-[#0EA5E9] hover:bg-[#0EA5E9]/80 text-white font-bold px-8 py-6 
       shadow-xl border-2 border-[#0EA5E9]/50 rounded-lg transition-all duration-200 
-      animate-[pulse_3s_cubic-bezier(0.4,0,0.6,1)_infinite] ${className}`}
+      animate-[pulse_6s_cubic-bezier(0.4,0,0.6,1)_infinite] ${className}`}
       onClick={onClick}
     >
       {children}
